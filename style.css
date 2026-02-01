@@ -1,0 +1,196 @@
+:root {
+/* 文字 */
+--font-family: "微軟正黑體","Segoe UI","Helvetica","Arial","sans-serif";
+
+/* 色彩 */
+--color-bg: #f8f8f8;
+--color-bg-dark: #1e1e1e;
+--color-primary: #1976d2;
+--color-primary-dark: #1565c0;
+--color-primary-disabled: #aaa;
+--color-primary-text: #fff;
+
+--color-table-header: #e0f7fa;
+--color-table-border: #bbb;
+--color-table-bg: #fff;
+--color-table-bg-hover: #e8f4ff;
+
+/* 間距 */
+--space-base: 20px;
+--space-sm: 8px;
+--space-xs: 5px;
+
+/* 圓角 */
+--radius-sm: 4px;
+
+/* 動畫 */
+--transition-fast: 0.2s ease;
+}
+/* -------------------------------------------------
+基礎排版與全局設定
+------------------------------------------------- */
+body {
+font-family: var(--font-family);
+margin: var(--space-base);
+background: var(--color-bg);
+line-height: 1.5;
+}
+
+/* 標題 */
+h2 {
+margin-bottom: 12px;
+}
+
+/* 表單標籤 */
+label {
+margin-right: 15px;
+}
+
+/* 輸入框（文字與數字） */
+input[type="number"],
+input[type="text"] {
+width: 80px;
+padding: 4px 6px;
+border: 1px solid var(--color-table-border);
+border-radius: var(--radius-sm);
+box-sizing: border-box;
+transition: var(--transition-fast);
+}
+input[type="number"]:focus,
+input[type="text"]:focus {
+outline: none;
+border-color: var(--color-primary);
+box-shadow: 0 0 0 2px rgba(25,118,210,.2);
+}
+
+/* -------------------------------------------------
+按鈕群組
+------------------------------------------------- */
+.btn-group {
+margin: 12px 0;
+}
+.btn-group button {
+margin-right: var(--space-sm);
+padding: var(--space-xs) var(--space-sm);
+border: none;
+border-radius: var(--radius-sm);
+background: var(--color-primary);
+color: var(--color-primary-text);
+cursor: pointer;
+transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+.btn-group button:hover {
+background: var(--color-primary-dark);
+}
+.btn-group button:active {
+background: var(--color-primary-dark);
+box-shadow: inset 0 2px 4px rgba(0,0,0,.2);
+}
+.btn-group button:disabled {
+background: var(--color-primary-disabled);
+cursor: not-allowed;
+}
+.btn-group button:focus-visible {
+outline: 2px solid var(--color-primary);
+outline-offset: 2px;
+}
+
+/* -------------------------------------------------
+表格樣式
+------------------------------------------------- */
+table {
+border-collapse: collapse;
+width: 100%;
+table-layout: fixed; /* 讓欄寬均等，避免因內容過長造成版面破裂 */
+}
+th,
+td {
+border: 1px solid var(--color-table-border);
+padding: 6px 8px;
+text-align: center;
+vertical-align: middle;
+}
+th {
+background: var(--color-table-header);
+font-weight: 600;
+}
+td.editable {
+cursor: pointer;
+background: var(--color-table-bg);
+}
+td.editable:hover {
+background: var(--color-table-bg-hover);
+}
+td.editable:focus-within {
+outline: 2px solid var(--color-primary);
+}
+
+/* -------------------------------------------------
+紀錄管理區塊（record-panel / input-panel）
+------------------------------------------------- */
+.record-panel,
+.input-panel {
+margin-bottom: var(--space-base);
+}
+.record-panel label,
+.input-panel label {
+margin-right: 5px;
+}
+.record-panel input,
+.record-panel select,
+.input-panel input,
+.input-panel select {
+margin-right: var(--space-sm);
+}
+
+/* -------------------------------------------------
+響應式表格（手機版卡片式）
+------------------------------------------------- */
+@media (max-width: 600px) {
+table,
+thead,
+tbody,
+th,
+td,
+tr {
+display: block;
+width: 100%;
+}
+
+thead tr {
+position: absolute;
+top: -9999px;
+left: -9999px;
+}
+
+tr {
+margin-bottom: var(--space-sm);
+border: 1px solid var(--color-table-border);
+border-radius: var(--radius-sm);
+overflow: hidden;
+background: var(--color-table-bg);
+}
+
+td {
+border: none;
+border-bottom: 1px solid var(--color-table-border);
+position: relative;
+padding-left: 50%;
+text-align: left;
+}
+
+td::before {
+content: attr(data-label);
+position: absolute;
+left: 8px;
+top: 50%;
+transform: translateY(-50%);
+font-weight: 600;
+color: #555;
+white-space: nowrap;
+}
+
+td:last-child {
+border-bottom: 0;
+}
+}

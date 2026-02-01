@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>成績紀錄管理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="record-panel">
+<label>新紀錄名稱：</label>
+<input type="text" id="newRecordName">
+<button id="newRecordBtn">新建紀錄</button>
+
+<label>已儲存紀錄：</label>
+<select id="recordSelect"></select>
+<button id="loadRecordBtn">載入</button>
+<button id="saveRecordBtn">儲存</button>
+</div>
+
+<h2>成績表設定</h2>
+<div class="input-panel">
+<label>座位數：</label>
+<input type="number" id="seatCount" min="1" value="5">
+<label>科目數：</label>
+<input type="number" id="scoreCount" min="1" value="3">
+</div>
+
+<button id="genBtn">產生表格</button>
+
+<div class="btn-group">
+<button id="totalBtn">計算總分</button>
+<button id="avgBtn">計算平均（前 N 名）</button>
+<button id="rankBtn">排名</button>
+<button id="doneBtn">完成編輯</button>
+</div>
+
+<table id="scoreTable">
+<thead></thead>
+<tbody></tbody>
+</table>
+
+<!-- 把 script 放在 body 最後，或使用 DOMContentLoaded 包住 -->
+<script src="script.js"></script>
+</body>
+</html>
